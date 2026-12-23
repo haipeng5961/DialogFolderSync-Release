@@ -1,0 +1,38 @@
+name: Publish release assets
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch staged release files
+        env:
+          BASE: https://dialog-folder-sync-release.app.workbuddy.host
+          CODE: sharecode=KOZCRLQJ2U
+        run: |
+          for f in DialogFolderSync.exe dialog_folder_sync.py DialogFolderSync.spec config.json README.md index.html version.json .nojekyll; do
+            curl -fsSL "$BASE/$f?$CODE" -o "$f"
+          done
+          python3 - <<'PY'
+          import zipfile
+          names = ['DialogFolderSync.exe', 'dialog_folder_sync.py', 'DialogFolderSync.spec', 'config.json', 'README.md', 'index.html', 'version.json', '.nojekyll']
+          with zipfile.ZipFile('DialogFolderSync-Release.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+              for n in names:
+                  z.write(n, n)
+          PY
+      - name: Commit assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f DialogFolderSync.exe DialogFolderSync-Release.zip dialog_folder_sync.py DialogFolderSync.spec config.json README.md index.html version.json .nojekyll
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish DialogFolderSync v1.0.0 assets"
+          git push
