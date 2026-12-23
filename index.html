@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DialogFolderSync - 文件对话框目录自动跟随 - 下载与说明</title>
+  <style>
+    body { font-family: "Microsoft YaHei", system-ui, sans-serif; background: #0f1217; color: #e6ebf2; margin: 0; padding: 40px 16px; }
+    .card { max-width: 720px; margin: 0 auto; background: #1b1f27; border: 1px solid #2c3340; border-radius: 12px; box-shadow: 0 12px 36px rgba(0,0,0,.45); padding: 30px 32px; }
+    h1 { margin: 0 0 8px; font-size: 24px; color: #fff; }
+    h3 { margin: 24px 0 8px; font-size: 15px; color: #e6ebf2; }
+    .meta { color: #8f9bb0; font-size: 13px; margin-bottom: 18px; }
+    .badge { display: inline-block; background: rgba(47,129,247,.2); color: #79b8ff; border: 1px solid #2f81f7; font-weight: 600; padding: 2px 10px; border-radius: 999px; font-size: 12px; margin-right: 8px; }
+    .badge.green { background: rgba(31,157,108,.2); color: #5ee0a8; border-color: #1f9d6c; }
+    .notes { background: #14171c; border-left: 4px solid #1f9d6c; padding: 12px 16px; border-radius: 6px; margin-bottom: 22px; line-height: 1.7; color: #c9d4e5; }
+    .btn { display: inline-block; background: #2f81f7; color: #fff; text-decoration: none; font-weight: 600; padding: 12px 26px; border-radius: 8px; }
+    .btn:hover { background: #3b8eff; }
+    .btn.alt { background: #262e3d; border: 1px solid #3a4559; margin-left: 8px; }
+    .btn.alt:hover { background: #313b4d; }
+    ol, ul { line-height: 1.9; color: #c9d4e5; padding-left: 20px; }
+    code { background: #262e3d; padding: 2px 6px; border-radius: 4px; color: #67e8f9; font-size: 12px; }
+    .links { margin-top: 14px; font-size: 13px; color: #8f9bb0; }
+    .links a { color: #79b8ff; text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid #2c3340; font-size: 12px; color: #7d889c; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>DialogFolderSync 文件对话框目录跟随</h1>
+    <div class="meta"><span class="badge">v1.0.0</span><span class="badge green">免安装 · 无 Python 依赖</span>7.25 MB ｜ 发布时间：2026-12-23 23:06:00 ｜ 支持 Windows 10/11 64 位</div>
+    <div class="notes"><strong>它做什么：</strong>只保留 Listary 最实用的那一个功能——任意软件弹出「打开 / 另存为 / 选择文件」对话框时，自动把目录定位到「最近打开的文件所在目录」或「资源管理器当前浏览目录」。不含搜索栏、不注入钩子、不常驻浏览器，约 30 MB 内存，双击即用。</div>
+    <p><a class="btn" href="DialogFolderSync-Release.zip">下载完整压缩包 (ZIP · 7.04 MB)</a><a class="btn alt" href="DialogFolderSync.exe">仅下载 exe (7.25 MB)</a></p>
+    <div class="links">
+      源码：<a href="dialog_folder_sync.py">dialog_folder_sync.py</a> ｜
+      打包配置：<a href="DialogFolderSync.spec">DialogFolderSync.spec</a> ｜
+      默认配置：<a href="config.json">config.json</a>
+    </div>
+
+    <h3>首次安装（无需 Node.js / 无需管理员权限）</h3>
+    <ol>
+      <li>下载上方压缩包并<strong>全部解压</strong>，或直接下载 <code>DialogFolderSync.exe</code>；</li>
+      <li>双击 <code>DialogFolderSync.exe</code> 一次；</li>
+      <li>程序自动复制自身到 <code>%LOCALAPPDATA%\DialogFolderSync\</code>，并注册当前用户开机自启，随后立即常驻；</li>
+      <li>以后开机自动运行，在任何软件里弹出文件对话框都会自动定位到最近目录，无需再操作。</li>
+    </ol>
+
+    <h3>托盘操作</h3>
+    <ul>
+      <li><strong>左键单击</strong>：立即同步当前对话框；</li>
+      <li><strong>右键菜单</strong>：暂停 / 继续、立即同步、打开配置文件、重新加载配置、开启 / 关闭开机自启、卸载、退出；</li>
+      <li>托盘提示显示当前目标目录名，便于确认同步来源。</li>
+    </ul>
+
+    <h3>目标目录来源</h3>
+    <p style="color:#c9d4e5;line-height:1.8;">同时监控 Windows「最近打开的文件」（Recent 快捷方式解析）与资源管理器当前浏览目录，取时间更新者。如果某软件打开文件不写 Recent，则由资源管理器浏览目录提供目标。</p>
+
+    <h3>适用范围与边界</h3>
+    <ul>
+      <li>支持标准 Windows 公共对话框（<code>#32770</code>：打开 / 另存为 / 选择文件 / 选择文件夹 / 导入 / 浏览等，中英文标题均可）；</li>
+      <li>不支持 Qt / WPF 自绘的文件选择弹窗；</li>
+      <li>配置文件 <code>%LOCALAPPDATA%\DialogFolderSync\config.json</code> 可调轮询间隔、来源模式、标题匹配扩展等。</li>
+    </ul>
+
+    <div class="foot">DialogFolderSync · 单文件开源工具 · Python 3.9 + pywin32 编写，PyInstaller 打包</div>
+  </div>
+</body>
+</html>

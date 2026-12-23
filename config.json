@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "poll_ms": 300,
+  "min_interval_ms": 800,
+  "sync_on_focus": true,
+  "dialog_settle_ms": 700,
+  "source": "auto",
+  "nav_method": "filename",
+  "debug_log": false,
+  "extra_title_patterns": []
+}

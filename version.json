@@ -2,6 +2,8 @@
     "version":  "1.0.0",
     "notes":  "首个可分发版本：单文件 exe（7.25 MB，无 Python 依赖），双击自动安装到 %LOCALAPPDATA%\\DialogFolderSync 并注册开机自启；自动跟随最近打开文件或资源管理器目录；托盘支持暂停/立即同步/配置/自启开关/卸载；附完整源码与说明",
     "exeUrl":  "DialogFolderSync.exe",
+    "zipUrl":  "DialogFolderSync-Release.zip",
     "releasedAt":  "2026-12-23 23:06:00",
-    "sizeMB":  7.25
+    "sizeMB":  7.25,
+    "zipSizeMB":  7.04
 }
